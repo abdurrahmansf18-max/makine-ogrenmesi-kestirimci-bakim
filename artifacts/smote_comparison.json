@@ -1,0 +1,160 @@
+{
+  "methodology": "SMOTE yalniz imblearn.pipeline.Pipeline icinde egitim katmanlarina uygulanir; dogrulama ve kilitli %20 test kumesine sentetik ornek eklenmez.",
+  "smote_sampling_strategies_tested": [
+    0.25,
+    1.0
+  ],
+  "smote_champion_key": "hist_gradient_boosting",
+  "best_cv_f1_without_smote": 0.7428,
+  "best_cv_f1_with_smote": 0.7075,
+  "smote_improved_overall_champion_cv_f1": false,
+  "comparisons": [
+    {
+      "key": "logistic_regression",
+      "display_name": "Lojistik Regresyon",
+      "owner": "1. Kişi",
+      "best_params_with_smote": {
+        "classifier__C": 0.1,
+        "classifier__class_weight": null,
+        "smote__sampling_strategy": 0.25
+      },
+      "cv_f1_without_smote": 0.3304,
+      "cv_f1_with_smote": 0.4226,
+      "delta_cv_f1": 0.0922,
+      "without_smote": {
+        "f1": 0.1975,
+        "recall": 0.1176,
+        "precision": 0.6154,
+        "roc_auc": 0.9,
+        "pr_auc": 0.4234
+      },
+      "with_smote": {
+        "f1": 0.4407,
+        "recall": 0.5735,
+        "precision": 0.3578,
+        "roc_auc": 0.906,
+        "pr_auc": 0.3993
+      },
+      "delta_test_f1": 0.2432,
+      "confusion_matrix_with_smote": {
+        "tn": 1862,
+        "fp": 70,
+        "fn": 29,
+        "tp": 39
+      },
+      "fit_seconds": 3.268
+    },
+    {
+      "key": "svc_rbf",
+      "display_name": "SVC (RBF Çekirdeği)",
+      "owner": "1. Kişi",
+      "best_params_with_smote": {
+        "classifier__estimator__C": 10.0,
+        "classifier__estimator__class_weight": null,
+        "classifier__estimator__gamma": 0.2,
+        "smote__sampling_strategy": 0.25
+      },
+      "cv_f1_without_smote": 0.6725,
+      "cv_f1_with_smote": 0.6357,
+      "delta_cv_f1": -0.0368,
+      "without_smote": {
+        "f1": 0.6549,
+        "recall": 0.5441,
+        "precision": 0.8222,
+        "roc_auc": 0.9764,
+        "pr_auc": 0.7619
+      },
+      "with_smote": {
+        "f1": 0.6203,
+        "recall": 0.7206,
+        "precision": 0.5444,
+        "roc_auc": 0.9686,
+        "pr_auc": 0.7002
+      },
+      "delta_test_f1": -0.0346,
+      "confusion_matrix_with_smote": {
+        "tn": 1891,
+        "fp": 41,
+        "fn": 19,
+        "tp": 49
+      },
+      "fit_seconds": 9.152
+    },
+    {
+      "key": "hist_gradient_boosting",
+      "display_name": "HistGradientBoosting",
+      "owner": "2. Kişi",
+      "best_params_with_smote": {
+        "classifier__class_weight": null,
+        "classifier__learning_rate": 0.1,
+        "classifier__max_iter": 250,
+        "classifier__max_leaf_nodes": 15,
+        "smote__sampling_strategy": 0.25
+      },
+      "cv_f1_without_smote": 0.7428,
+      "cv_f1_with_smote": 0.7075,
+      "delta_cv_f1": -0.0353,
+      "without_smote": {
+        "f1": 0.7869,
+        "recall": 0.7059,
+        "precision": 0.8889,
+        "roc_auc": 0.9653,
+        "pr_auc": 0.8415
+      },
+      "with_smote": {
+        "f1": 0.7133,
+        "recall": 0.75,
+        "precision": 0.68,
+        "roc_auc": 0.9653,
+        "pr_auc": 0.7919
+      },
+      "delta_test_f1": -0.0736,
+      "confusion_matrix_with_smote": {
+        "tn": 1908,
+        "fp": 24,
+        "fn": 17,
+        "tp": 51
+      },
+      "fit_seconds": 3.033
+    },
+    {
+      "key": "mlp_classifier",
+      "display_name": "Yapay Sinir Ağı (MLP)",
+      "owner": "2. Kişi",
+      "best_params_with_smote": {
+        "classifier__alpha": 0.001,
+        "classifier__hidden_layer_sizes": [
+          100,
+          50
+        ],
+        "classifier__learning_rate_init": 0.005,
+        "smote__sampling_strategy": 0.25
+      },
+      "cv_f1_without_smote": 0.6656,
+      "cv_f1_with_smote": 0.6717,
+      "delta_cv_f1": 0.0061,
+      "without_smote": {
+        "f1": 0.5946,
+        "recall": 0.4853,
+        "precision": 0.7674,
+        "roc_auc": 0.9683,
+        "pr_auc": 0.6969
+      },
+      "with_smote": {
+        "f1": 0.6826,
+        "recall": 0.8382,
+        "precision": 0.5758,
+        "roc_auc": 0.9656,
+        "pr_auc": 0.7781
+      },
+      "delta_test_f1": 0.088,
+      "confusion_matrix_with_smote": {
+        "tn": 1890,
+        "fp": 42,
+        "fn": 11,
+        "tp": 57
+      },
+      "fit_seconds": 10.319
+    }
+  ]
+}

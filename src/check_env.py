@@ -13,6 +13,7 @@ REQUIRED_PACKAGES = [
     ("numpy", "numpy"),
     ("pandas", "pandas"),
     ("scikit-learn", "sklearn"),
+    ("imbalanced-learn", "imblearn"),
     ("matplotlib", "matplotlib"),
     ("seaborn", "seaborn"),
     ("joblib", "joblib"),
