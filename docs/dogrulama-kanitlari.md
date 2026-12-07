@@ -3,7 +3,7 @@
 Bu belge, projedeki her CRISP-DM aşamasının ve GitHub Issue adımının Docker ortamında gerçekten çalıştığını kanıtlayan test sonuçlarını ve yapılandırılmış çıktıları toplu biçimde sunar.
 
 > [!NOTE]
-> Güncel tam doğrulama komutu (`docker compose run --rm ml-app pytest -v`): **12 passed in 23.18s** (sıfır hata, sıfır atlanan test).
+> Güncel tam doğrulama komutu (`docker compose run --rm ml-app pytest -v`): **14 passed in 50.36s** (sıfır hata, sıfır atlanan test).
 
 ---
 
@@ -16,6 +16,7 @@ Bu belge, projedeki her CRISP-DM aşamasının ve GitHub Issue adımının Docke
 | **#3** | Aşama 4 (2. Kişi Modelleri) | `src/models.py`, `src/trainer.py` | `tests/test_person2_models.py` (**2/2 PASSED**) | `HistGradientBoostingClassifier`, `MLPClassifier` CV/Test skorları |
 | **#4** | Aşama 5 (Değerlendirme & Şampiyon Seçimi) | `src/evaluate.py`, `src/run_pipeline.py` | `tests/test_pipeline_e2e.py` (**1/1 PASSED**) | `artifacts/metrics.json`, 4 `.joblib` paketi, 3 değerlendirme grafiği |
 | **#5** | Aşama 6 (Streamlit Arayüzü & Mimari Dokümantasyon) | `src/inference.py`, `src/app.py`, `docs/mimari-c4.md`, `README.md` | `tests/test_app_helpers.py` (**3/3 PASSED**) + canlı `ml-ui` | `AppTest` 2 sekme/preset kontrolü + `http://127.0.0.1:8501/_stcore/health` (`ok`) |
+| **SMOTE** | Ek Deney (Sızıntısız SMOTE Karşılaştırması) | `src/smote_experiment.py`, `requirements.txt`, `src/check_env.py` | `tests/test_smote_experiment.py` (**2/2 PASSED**) | `artifacts/smote_comparison.json`, `artifacts/plots/smote_comparison.png` |
 
 ---
 
@@ -63,3 +64,26 @@ docker compose run --rm ml-app pytest -v
   - `GET http://127.0.0.1:8501/_stcore/health` → `ok`
   - `GET http://127.0.0.1:8501/` → `<title>Streamlit</title>` (loglarda sıfır istisna)
   - `docker compose down` ile temiz durdurma ve ağ kaldırma.
+
+---
+
+## 4. Ek Deney: Sızıntısız SMOTE Karşılaştırma Kanıtı
+
+**Komutlar:**
+```bash
+docker compose run --rm ml-app python -m src.smote_experiment
+docker compose run --rm ml-app pytest -v
+```
+- **Testler (`tests/test_smote_experiment.py` — 2/2 PASSED, toplam `14 passed in 50.36s`):**
+  - `test_smote_pipeline_is_leakage_free_and_preserves_test_size` — `imblearn.pipeline.Pipeline` içinde SMOTE'un yalnızca eğitim katmanlarına uygulandığı ve test kümesi boyutunun değişmediği doğrulandı.
+  - `test_run_smote_experiment_generates_comparison_artifacts` — `smote_comparison.json` ve `smote_comparison.png` üretimi doğrulandı.
+- **Karşılaştırma Özeti (`artifacts/smote_comparison.json`, en iyi `sampling_strategy = 0.25`):**
+
+| Model | CV F1 (Baz) | CV F1 (SMOTE) | Test F1 (Baz) | Test F1 (SMOTE) | Recall (SMOTE) | Precision (SMOTE) |
+|---|---|---|---|---|---|---|
+| `Lojistik Regresyon` | `0.3304` | `0.4226` | `0.1975` | `0.4407` | `0.5735` | `0.3578` |
+| `SVC (RBF Çekirdeği)` | `0.6725` | `0.6357` | `0.6549` | `0.6203` | `0.7206` | `0.5444` |
+| `HistGradientBoosting` ★ | `0.7428` | `0.7075` | `0.7869` | `0.7133` | `0.7500` | `0.6800` |
+| `Yapay Sinir Ağı (MLP)` | `0.6656` | `0.6717` | `0.5946` | `0.6826` | `0.8382` | `0.5758` |
+
+**Sonuç:** SMOTE tüm modellerde Recall'u yükseltip Precision'ı düşürmüştür; `Lojistik Regresyon` ve `MLP` F1 skoru artarken genel şampiyon **SMOTE'suz `HistGradientBoosting` (`CV F1 = 0.7428`, `Test F1 = 0.7869`)** liderliğini korumuştur.

@@ -61,6 +61,7 @@ flowchart TD
     Trainer["src/trainer.py (Aşama 4: Ortak StratifiedKFold CV + GridSearchCV F1 ayarı)"]
     Evaluate["src/evaluate.py (Aşama 5: Kilitli test ölçümü, CV F1 şampiyon seçimi, grafikler)"]
     Runner["src/run_pipeline.py (Orkestratör: Aşama 2-5 akışını uçtan uca çalıştırır)"]
+    SmoteExp["src/smote_experiment.py (Ek Deney: ImbPipeline ile CV içi sızıntısız SMOTE kıyaslaması)"]
     Inference["src/inference.py (Aşama 6 Yardımcı: Model/JSON yükleme, girdi doğrulama, risk sınıflama)"]
     AppUI["src/app.py (Aşama 6 UI: 2 sekmeli sade Streamlit arayüzü)"]
 
@@ -73,6 +74,9 @@ flowchart TD
     Models --> Trainer
     Trainer --> Runner
     Evaluate --> Runner
+    DataPrep --> SmoteExp
+    Models --> SmoteExp
+    Evaluate --> SmoteExp
     Runner -->|"artifacts/models/*.joblib ve metrics.json"| Inference
     Inference --> AppUI
 ```
